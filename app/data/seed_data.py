@@ -17,8 +17,10 @@ SERVICES = [
 ]
 
 STATUS_WEIGHTS = [
-    (DeploymentStatus.SUCCESS, 85),
+    (DeploymentStatus.SUCCESS, 70),
     (DeploymentStatus.FAILED, 15),
+    (DeploymentStatus.RUNNING, 8),
+    (DeploymentStatus.CANCELLED, 7),
 ]
 
 
