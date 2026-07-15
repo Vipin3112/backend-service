@@ -1,6 +1,6 @@
 import random
 import uuid
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from app.models.deployment import Deployment
 from app.models.deployment_status import DeploymentStatus
@@ -26,7 +26,7 @@ STATUS_WEIGHTS = [
 
 def get_seed_deployments() -> list[Deployment]:
     deployments = []
-    now = datetime.utcnow()
+    now = datetime.now(timezone.utc)
 
     for i in range(50):
         service = SERVICES[i % len(SERVICES)]
